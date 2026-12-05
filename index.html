@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ArthCapital — Indian investment banking, capital markets and financial intelligence.">
+    <title>ArthCapital | Capital with Clarity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div class="demo-ribbon"><span>SIMULATED MARKET DATA</span><span>For education and demonstration only</span></div>
+    <header class="site-header" id="top">
+      <div class="shell header-inner">
+        <a class="brand" href="#home" aria-label="ArthCapital home">
+          <img src="./assets/icons/arth-mark.svg" alt="" width="34" height="34">
+          <span><strong>ARTH</strong>CAPITAL<small>Capital with Clarity.</small></span>
+        </a>
+        <button class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#home">Home</a>
+          <a href="#markets">Markets</a>
+          <a href="#stocks">Stocks</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#funds">Funds</a>
+          <a href="#services">Advisory</a>
+          <a href="#research">Research</a>
+        </nav>
+        <div class="header-actions">
+          <button class="text-button" type="button" data-open-auth>Client login</button>
+          <button class="button button-small" type="button" data-scroll="#contact">Talk to an advisor</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Independent thinking. Institutional discipline.</p>
+            <h1>Empowering Capital.<br><em>Enabling Growth.</em></h1>
+            <p class="hero-lead">Strategic financial solutions and intelligent market insights for India's next generation of investors and businesses.</p>
+            <div class="button-row">
+              <button class="button" type="button" data-scroll="#markets">Explore markets <span>→</span></button>
+              <button class="button button-secondary" type="button" data-scroll="#services">Our investment services</button>
+            </div>
+            <div class="trust-row">
+              <div><strong>₹4,850 Cr+</strong><span>Advisory experience</span></div>
+              <div><strong>32 sectors</strong><span>Research coverage</span></div>
+              <div><strong>Pan-India</strong><span>Market perspective</span></div>
+            </div>
+          </div>
+          <div class="hero-terminal">
+            <div class="terminal-top">
+              <div><span class="status-dot"></span><strong>Market Pulse</strong><small>NSE · Demo feed</small></div>
+              <span class="market-state">MARKET CLOSED</span>
+            </div>
+            <div class="terminal-value">
+              <span>NIFTY 50</span><strong>24,812.35</strong><em>+187.45&nbsp;&nbsp;+0.76%</em>
+            </div>
+            <canvas id="heroChart" aria-label="Simulated Nifty 50 intraday chart"></canvas>
+            <div class="terminal-bottom">
+              <div><span>Advances</span><strong class="positive">1,284</strong></div>
+              <div><span>Declines</span><strong class="negative">967</strong></div>
+              <div><span>Turnover</span><strong>₹1.14L Cr</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ticker-strip" aria-label="Market indices">
+        <div class="shell ticker-grid" id="homeIndices"></div>
+      </section>
+
+      <section class="section light-section" id="about">
+        <div class="shell">
+          <div class="split-heading">
+            <div><p class="eyebrow">Who we are</p><h2>Clarity for every capital decision.</h2></div>
+            <div><p>ArthCapital brings together strategic advisory, market research and disciplined investment analytics in one modern platform. We turn complexity into informed action for investors, founders and institutions.</p><a class="inline-link" href="#services">Discover our approach →</a></div>
+          </div>
+          <div class="expertise-grid">
+            <article class="editorial-card"><span>01</span><h3>Investment Banking</h3><p>Independent advice across M&amp;A, capital raising, valuation and strategic transactions.</p><a href="#services">Explore advisory →</a></article>
+            <article class="editorial-card"><span>02</span><h3>Financial Intelligence</h3><p>Data-led market dashboards that make Indian capital markets easier to understand.</p><a href="#markets">Open market intelligence →</a></article>
+            <article class="editorial-card"><span>03</span><h3>Investment Analytics</h3><p>Portfolio, stock and fund tools designed for rigorous, transparent decision-making.</p><a href="#portfolio">Review analytics →</a></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section navy-section" id="markets">
+        <div class="shell">
+          <div class="section-heading inverse">
+            <div><p class="eyebrow">Indian markets dashboard</p><h2>Markets, without the noise.</h2></div>
+            <p>Explore simulated index performance and breadth. Select an index and time range to update the chart.</p>
+          </div>
+          <div class="dashboard-layout">
+            <aside class="index-list" id="marketIndexList" aria-label="Select market index"></aside>
+            <div class="chart-panel">
+              <div class="chart-header">
+                <div><span id="chartSymbol">NSE:NIFTY50</span><h3 id="chartIndexName">NIFTY 50</h3></div>
+                <div class="chart-quote"><strong id="chartValue">24,812.35</strong><span id="chartChange" class="positive">+0.76%</span></div>
+              </div>
+              <div class="range-selector" id="marketRanges" aria-label="Chart time range"></div>
+              <div class="canvas-wrap"><canvas id="marketChart" aria-label="Selected market index performance chart"></canvas><div class="chart-tooltip" id="marketTooltip"></div></div>
+              <div class="ohlc-grid" id="ohlcGrid"></div>
+            </div>
+          </div>
+          <div class="breadth-panel">
+            <div class="breadth-intro"><p class="eyebrow">Market breadth</p><h3>Participation remains constructive</h3><p>NSE market-wide simulated snapshot.</p></div>
+            <div class="breadth-bars">
+              <div><span><b>Advancing</b><em class="positive">1,284</em></span><i><u style="width:58%"></u></i></div>
+              <div><span><b>Declining</b><em class="negative">967</em></span><i><u class="red-bar" style="width:42%"></u></i></div>
+            </div>
+            <div class="breadth-stats"><div><span>Unchanged</span><strong>88</strong></div><div><span>52W highs</span><strong>124</strong></div><div><span>52W lows</span><strong>19</strong></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="stocks">
+        <div class="shell">
+          <div class="section-heading">
+            <div><p class="eyebrow">Stock explorer</p><h2>India's market leaders, in focus.</h2></div>
+            <p>Search, filter and compare a curated demo universe of NSE-listed companies.</p>
+          </div>
+          <div class="toolbar">
+            <label class="search-field"><span>⌕</span><input id="stockSearch" type="search" placeholder="Search company or NSE ticker" aria-label="Search stocks"></label>
+            <select id="sectorFilter" aria-label="Filter stocks by sector"><option value="">All sectors</option></select>
+            <select id="stockSort" aria-label="Sort stocks"><option value="marketCap">Market cap</option><option value="price">Price: high to low</option><option value="change">Daily change</option></select>
+            <button class="button button-dark button-small" type="button" data-scroll="#watchlist">View watchlist <span id="watchCount">0</span></button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Company</th><th>LTP</th><th>Day</th><th>Market cap</th><th>P/E</th><th>Volume</th><th aria-label="Watchlist"></th></tr></thead>
+              <tbody id="stockTableBody"></tbody>
+            </table>
+          </div>
+          <div class="table-note">Prices and metrics are simulated demo data and are not live market quotes.</div>
+        </div>
+      </section>
+
+      <section class="section soft-section" id="portfolio">
+        <div class="shell">
+          <div class="section-heading">
+            <div><p class="eyebrow">Portfolio management</p><h2>See your wealth in context.</h2></div>
+            <button class="button" type="button" id="addHoldingButton">+ Add holding</button>
+          </div>
+          <div class="metric-grid" id="portfolioMetrics"></div>
+          <div class="portfolio-grid">
+            <div class="panel">
+              <div class="panel-title"><div><p class="eyebrow">Performance</p><h3>Portfolio value</h3></div><span class="demo-pill">DEMO</span></div>
+              <div class="canvas-wrap portfolio-chart-wrap"><canvas id="portfolioChart" aria-label="Portfolio historical performance"></canvas></div>
+            </div>
+            <div class="panel">
+              <div class="panel-title"><div><p class="eyebrow">Allocation</p><h3>By sector</h3></div></div>
+              <div class="allocation-layout"><canvas id="allocationChart" aria-label="Portfolio sector allocation"></canvas><div id="allocationLegend"></div></div>
+            </div>
+          </div>
+          <div class="table-wrap panel holdings-panel">
+            <table>
+              <thead><tr><th>Holding</th><th>Qty.</th><th>Avg. price</th><th>LTP</th><th>Invested</th><th>Current value</th><th>Returns</th><th></th></tr></thead>
+              <tbody id="holdingsBody"></tbody>
+            </table>
+            <div class="empty-state" id="holdingsEmpty" hidden><h3>No holdings yet</h3><p>Add a holding to begin tracking your demo portfolio.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="watchlist">
+        <div class="shell">
+          <div class="section-heading">
+            <div><p class="eyebrow">Personal watchlist</p><h2>Ideas worth watching.</h2></div>
+            <label class="search-field compact"><span>⌕</span><input id="watchSearch" type="search" placeholder="Search watchlist" aria-label="Search watchlist"></label>
+          </div>
+          <div class="watch-grid" id="watchGrid"></div>
+          <div class="empty-state" id="watchEmpty" hidden><h3>Your watchlist is empty</h3><p>Add companies from the stock explorer to keep them in view.</p><button class="button button-secondary" type="button" data-scroll="#stocks">Explore stocks</button></div>
+        </div>
+      </section>
+
+      <section class="section soft-section" id="funds">
+        <div class="shell">
+          <div class="section-heading">
+            <div><p class="eyebrow">Mutual fund analytics</p><h2>Compare beyond the headline return.</h2></div>
+            <p>Select up to three funds to compare historical performance.</p>
+          </div>
+          <div class="toolbar">
+            <label class="search-field"><span>⌕</span><input id="fundSearch" type="search" placeholder="Search funds or AMC" aria-label="Search mutual funds"></label>
+            <select id="fundCategory" aria-label="Filter fund category"><option value="">All categories</option></select>
+            <button class="button button-dark button-small" type="button" id="compareFundsButton">Compare selected (<span id="compareCount">0</span>)</button>
+          </div>
+          <div class="fund-grid" id="fundGrid"></div>
+        </div>
+      </section>
+
+      <section class="section calculators-section" id="calculators">
+        <div class="shell">
+          <div class="section-heading">
+            <div><p class="eyebrow">Financial calculators</p><h2>Plan with better numbers.</h2></div>
+            <p>Illustrative estimates only. Returns are not guaranteed.</p>
+          </div>
+          <div class="calculator-shell">
+            <div class="calculator-tabs" id="calculatorTabs"></div>
+            <div class="calculator-content">
+              <form id="calculatorForm" class="calculator-form"></form>
+              <div class="calculator-result">
+                <p class="eyebrow" id="calculatorResultLabel">Estimated wealth</p>
+                <strong id="calculatorResult">₹0</strong>
+                <div id="calculatorBreakdown"></div>
+                <canvas id="calculatorChart" aria-label="Calculator result breakdown"></canvas>
+                <small>This illustration is based on the assumptions entered and does not constitute investment advice.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section navy-section" id="fixed-income">
+        <div class="shell">
+          <div class="section-heading inverse">
+            <div><p class="eyebrow">Fixed income &amp; government securities</p><h2>Stability, priced with precision.</h2></div>
+            <p>Illustrative Indian sovereign and corporate debt instruments.</p>
+          </div>
+          <div class="bond-grid" id="bondGrid"></div>
+          <div class="education-strip">
+            <div><span>01</span><h3>Price and yield</h3><p>Bond prices generally move inversely to market yields.</p></div>
+            <div><span>02</span><h3>Credit quality</h3><p>Higher yields can indicate higher credit or liquidity risk.</p></div>
+            <div><span>03</span><h3>RBI Retail Direct</h3><p>Eligible retail investors can access government securities directly.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="ipo">
+        <div class="shell">
+          <div class="section-heading"><div><p class="eyebrow">IPO tracker</p><h2>India's primary market pipeline.</h2></div><span class="demo-pill">ALL DATA SIMULATED</span></div>
+          <div class="segmented-tabs" id="ipoTabs"></div>
+          <div class="ipo-list" id="ipoList"></div>
+        </div>
+      </section>
+
+      <section class="section warm-section" id="services">
+        <div class="shell">
+          <div class="split-heading">
+            <div><p class="eyebrow">Investment banking</p><h2>Strategic advice for defining moments.</h2></div>
+            <div><p>From an ambitious first raise to a transformative acquisition, our advisory approach is rigorous, senior-led and aligned to long-term value.</p><button class="inline-button" type="button" data-scroll="#contact">Begin a confidential conversation →</button></div>
+          </div>
+          <div class="services-grid" id="servicesGrid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="research">
+        <div class="shell">
+          <div class="section-heading">
+            <div><p class="eyebrow">Research &amp; insights</p><h2>Perspective that looks beyond consensus.</h2></div>
+            <p>Independent analysis of companies, sectors and India's macro landscape.</p>
+          </div>
+          <div class="toolbar">
+            <label class="search-field"><span>⌕</span><input id="researchSearch" type="search" placeholder="Search research" aria-label="Search research"></label>
+            <select id="researchCategory" aria-label="Filter research category"><option value="">All research</option></select>
+          </div>
+          <div class="research-grid" id="researchGrid"></div>
+        </div>
+      </section>
+
+      <section class="section soft-section" id="economy">
+        <div class="shell">
+          <div class="section-heading"><div><p class="eyebrow">Indian economy</p><h2>The macro signals shaping capital.</h2></div><p>Latest illustrative readings with historical context.</p></div>
+          <div class="economy-layout">
+            <div class="indicator-grid" id="indicatorGrid"></div>
+            <div class="panel economy-chart-panel">
+              <div class="panel-title"><div><p class="eyebrow">Historical view</p><h3 id="economyChartTitle">RBI Repo Rate</h3></div><span class="demo-pill">DEMO</span></div>
+              <div class="canvas-wrap"><canvas id="economyChart" aria-label="Economic indicator historical chart"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact-section" id="contact">
+        <div class="shell contact-grid">
+          <div>
+            <p class="eyebrow">Start a conversation</p>
+            <h2>When the decision matters, clarity matters more.</h2>
+            <p>Tell us about your objectives. An ArthCapital advisor will respond within two business days.</p>
+            <div class="contact-details"><a href="mailto:advisory@arthcapital.demo">advisory@arthcapital.demo</a><span>Mumbai · Bengaluru · New Delhi</span></div>
+          </div>
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-grid">
+              <label>Full name<input name="name" required autocomplete="name" placeholder="Your full name"></label>
+              <label>Work email<input name="email" required type="email" autocomplete="email" placeholder="name@company.com"></label>
+              <label>Phone number<div class="phone-input"><span>+91</span><input name="phone" required inputmode="numeric" maxlength="10" placeholder="98765 43210"></div></label>
+              <label>Company<input name="company" autocomplete="organization" placeholder="Company name"></label>
+              <label>Service category<select name="service" required><option value="">Select a service</option><option>Mergers &amp; Acquisitions</option><option>Capital Markets</option><option>IPO Advisory</option><option>Valuation</option><option>Strategic Advisory</option></select></label>
+              <label>Estimated transaction size<select name="size" required><option value="">Select a range</option><option>Under ₹10 Cr</option><option>₹10–50 Cr</option><option>₹50–250 Cr</option><option>₹250 Cr+</option></select></label>
+            </div>
+            <label>How can we help?<textarea name="message" required rows="4" placeholder="Briefly describe your objectives"></textarea></label>
+            <div class="form-footer"><p id="contactStatus" role="status"></p><button class="button" type="submit">Send confidential enquiry →</button></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell footer-top">
+        <div class="footer-brand"><a class="brand brand-light" href="#home"><img src="./assets/icons/arth-mark.svg" alt="" width="34" height="34"><span><strong>ARTH</strong>CAPITAL<small>Capital with Clarity.</small></span></a><p>Independent investment banking and financial intelligence for modern India.</p></div>
+        <div><h3>Advisory</h3><a href="#services">M&amp;A</a><a href="#services">Capital markets</a><a href="#services">IPO advisory</a><a href="#services">Valuation</a></div>
+        <div><h3>Markets</h3><a href="#markets">Indices</a><a href="#stocks">Stocks</a><a href="#funds">Mutual funds</a><a href="#fixed-income">Fixed income</a></div>
+        <div><h3>Intelligence</h3><a href="#research">Research</a><a href="#economy">Indian economy</a><a href="#calculators">Calculators</a><a href="#ipo">IPO tracker</a></div>
+        <div><h3>Company</h3><a href="#about">About</a><a href="#contact">Contact</a><button type="button" data-policy="Privacy Policy">Privacy policy</button><button type="button" data-policy="Terms of Use">Terms</button></div>
+      </div>
+      <div class="shell risk-disclosure"><strong>Risk disclosure</strong><p>Investments in securities and other financial instruments are subject to market risks. Past performance does not guarantee future results. Data displayed in this demonstration may be simulated and does not constitute investment advice.</p></div>
+      <div class="shell footer-bottom"><span>© 2025 ArthCapital. Demonstration platform.</span><div><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://www.x.com" target="_blank" rel="noreferrer">X</a></div></div>
+    </footer>
+
+    <div class="modal" id="detailModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-card">
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
+    <div class="modal" id="holdingModal" hidden role="dialog" aria-modal="true" aria-labelledby="holdingTitle">
+      <div class="modal-backdrop" data-close-holding></div>
+      <div class="modal-card modal-small">
+        <button class="modal-close" type="button" data-close-holding aria-label="Close">×</button>
+        <p class="eyebrow">Demo portfolio</p><h2 id="holdingTitle">Add holding</h2>
+        <form id="holdingForm" class="stack-form">
+          <input name="id" type="hidden">
+          <label>Company name<input name="name" required placeholder="e.g. Reliance Industries"></label>
+          <label>NSE ticker<input name="ticker" required placeholder="e.g. RELIANCE"></label>
+          <div class="form-grid"><label>Quantity<input name="quantity" required min="0.01" step="0.01" type="number"></label><label>Average purchase price<input name="average" required min="0" step="0.01" type="number"></label></div>
+          <label>Current demo price<input name="current" required min="0" step="0.01" type="number"></label>
+          <label>Sector<select name="sector"><option>Energy</option><option>Banking</option><option>Technology</option><option>FMCG</option><option>Industrials</option><option>Automobile</option><option>Telecom</option><option>Other</option></select></label>
+          <button class="button" type="submit">Save holding</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <div class="modal-backdrop" data-close-auth></div>
+      <div class="modal-card modal-small auth-card">
+        <button class="modal-close" type="button" data-close-auth aria-label="Close">×</button>
+        <div id="authGuest">
+          <p class="eyebrow">ArthCapital access</p><h2 id="authTitle">Welcome back.</h2>
+          <div class="segmented-tabs"><button class="active" type="button" data-auth-tab="login">Login</button><button type="button" data-auth-tab="register">Register</button></div>
+          <form id="authForm" class="stack-form">
+            <label class="register-only" hidden>Full name<input name="name" autocomplete="name"></label>
+            <label>Email<input name="email" required type="email" autocomplete="email" placeholder="demo@arthcapital.in"></label>
+            <label>Password<input name="password" required type="password" minlength="6" placeholder="Minimum 6 characters"></label>
+            <p class="form-message" id="authMessage"></p>
+            <button class="button" type="submit">Secure login</button>
+            <button class="text-button center" type="button" id="demoLogin">Use demo account</button>
+          </form>
+        </div>
+        <div id="authProfile" hidden>
+          <p class="eyebrow">Client profile</p><h2>Good to see you, <span id="profileName">Investor</span>.</h2>
+          <div class="profile-summary"><span id="profileInitial">I</span><div><strong id="profileEmail"></strong><small>Demo access · No sensitive data stored</small></div></div>
+          <button class="button" type="button" data-scroll-auth="#portfolio">Open portfolio</button>
+          <button class="button button-secondary" type="button" data-scroll-auth="#watchlist">View watchlist</button>
+          <button class="text-button center" type="button" id="logoutButton">Log out</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./script.js"></script>
+  </body>
+</html>
